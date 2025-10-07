@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-shell">
+        <header class="app-header">
+            <div>
+                <h1>Billing Dashboard</h1>
+                <p>Manage your inventory and invoices with a clean, modern workspace.</p>
+            </div>
+            <button class="primary-button" onclick="activateTab('bills')">Create Bill</button>
+        </header>
+
+        <section class="summary-cards">
+            <div class="summary-card">
+                <span class="summary-label">Total Items</span>
+                <span class="summary-value" id="total-items-value">0</span>
+            </div>
+            <div class="summary-card">
+                <span class="summary-label">Total Bills</span>
+                <span class="summary-value" id="total-bills-value">0</span>
+            </div>
+            <div class="summary-card">
+                <span class="summary-label">Revenue (₹)</span>
+                <span class="summary-value" id="total-revenue-value">0.00</span>
+            </div>
+        </section>
+
+        <div class="tabs">
+            <button class="tab-button active" data-tab="items" onclick="activateTab('items')">Manage Items</button>
+            <button class="tab-button" data-tab="bills" onclick="activateTab('bills')">Manage Bills</button>
+        </div>
+
+        <div id="items-tab" class="tab-content">
+            <div class="section-header">
+                <h2>Items</h2>
+                <input type="search" id="item-search" class="search-input" placeholder="Search by name or HSN">
+            </div>
+            <form id="item-form" class="card">
+                <div class="form-grid">
+                    <label>
+                        <span>Item Name</span>
+                        <input type="text" id="item-name" placeholder="e.g. Raw Sugar" required>
+                    </label>
+                    <label>
+                        <span>HSN Number</span>
+                        <input type="text" id="item-hsn" placeholder="e.g. 17019990" required>
+                    </label>
+                    <label>
+                        <span>Unit Type</span>
+                        <select id="item-type" required>
+                            <option value="">Select Type</option>
+                            <option value="Ltr">Ltr</option>
+                            <option value="Kg">Kg</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="primary-button">Add Item</button>
+                    <button type="reset" class="ghost-button" onclick="cancelItemEdit()">Reset</button>
+                </div>
+            </form>
+            <div id="items-list" class="list-grid"></div>
+        </div>
+
+        <div id="bills-tab" class="tab-content hidden">
+            <div class="section-header">
+                <h2>Bills</h2>
+                <input type="search" id="bill-search" class="search-input" placeholder="Search by bill or party">
+            </div>
+            <form id="bill-form" class="card">
+                <div class="form-grid">
+                    <label>
+                        <span>Bill Number</span>
+                        <input type="text" id="bill-number" placeholder="e.g. INV-1024" required>
+                    </label>
+                    <label>
+                        <span>Party Name</span>
+                        <input type="text" id="party-name" placeholder="e.g. Sunrise Foods" required>
+                    </label>
+                    <label>
+                        <span>GST Number</span>
+                        <input type="text" id="gst-number" placeholder="e.g. 27AAACB2230M1Z5" required>
+                    </label>
+                    <label>
+                        <span>Transportation Cost</span>
+                        <input type="number" id="transportation-cost" placeholder="0.00" step="0.01" required>
+                    </label>
+                </div>
+                <div class="bill-items-header">
+                    <h3>Bill Items</h3>
+                    <button type="button" class="ghost-button" onclick="addItem()">Add Item</button>
+                </div>
+                <div id="bill-items" class="bill-items"></div>
+                <div class="form-actions">
+                    <button type="submit" class="primary-button">Create Bill</button>
+                    <button type="button" class="ghost-button" onclick="resetBillForm()">Clear</button>
+                </div>
+            </form>
+            <div id="bills-list" class="list-grid"></div>
+        </div>
+    </div>
+
+    <div id="invoice-container" class="invoice-container hidden"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"
+        integrity="sha512-yH0Au0C0121v6jYxGN4H0dp2PbgM3N3aR6Vrn956xWxBY2NU4VFIfE88ll/aT0wZqbt1zsa3Rvr0bUHf7Z0szw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
